@@ -11,7 +11,7 @@ on:
 
 jobs:
   build-and-upload-testflight:
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       BUNDLE_ID: com.jobsinkolar.app
       TEAM_ID: VX698YBG86
@@ -20,6 +20,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Check Xcode SDK version
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
