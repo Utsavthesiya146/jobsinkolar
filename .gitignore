@@ -46,11 +46,15 @@ app.*.map.json
 /android/app/release
 /android/key.properties
 /release_builds/
+/ios_signing/
 *.jks
 *.keystore
 *.p8
 *.p12
 *.mobileprovision
+*.csr
+*.cer
+*.key
 
 # Widget Preview related
 .widget_preview/
