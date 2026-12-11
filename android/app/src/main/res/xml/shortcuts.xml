@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="find_jobs"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_find_jobs"
+        android:shortcutLongLabel="@string/shortcut_find_jobs">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://www.jobsinkolar.com/jobs"
+            android:targetPackage="com.jobsinkolar.app"
+            android:targetClass="com.jobsinkolar.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="my_applications"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_my_applications"
+        android:shortcutLongLabel="@string/shortcut_my_applications">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://www.jobsinkolar.com/candidate/applications"
+            android:targetPackage="com.jobsinkolar.app"
+            android:targetClass="com.jobsinkolar.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="post_job"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_post_job"
+        android:shortcutLongLabel="@string/shortcut_post_job">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://www.jobsinkolar.com/employer/post-job"
+            android:targetPackage="com.jobsinkolar.app"
+            android:targetClass="com.jobsinkolar.app.MainActivity" />
+    </shortcut>
+</shortcuts>
+

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jobs in Kolar</string>
+    <string name="shortcut_find_jobs">Find Jobs</string>
+    <string name="shortcut_my_applications">My Applications</string>
+    <string name="shortcut_post_job">Post a Job</string>
+</resources>
+
