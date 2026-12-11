@@ -82,13 +82,25 @@ jobs:
           echo "TEAM_ID=$TEAM_ID" >> "$GITHUB_ENV"
           echo "PROFILE_NAME=$PROFILE_NAME" >> "$GITHUB_ENV"
 
+          SIGNING_IDENTITY=$(python3 - <<'PYEOF'
+          import os, re, subprocess
+          kc = os.path.join(os.environ["RUNNER_TEMP"], "app-signing.keychain-db")
+          out = subprocess.check_output(["security", "find-identity", "-v", "-p", "codesigning", kc], text=True)
+          m = re.search(r'"([^"]+)"', out)
+          if not m:
+              raise SystemExit(f"No valid code signing identity found in .p12:\n{out}")
+          print(m.group(1))
+          PYEOF
+          )
+          echo "SIGNING_IDENTITY=$SIGNING_IDENTITY" >> "$GITHUB_ENV"
+
           python3 - <<PYEOF
           import os, plistlib
           opts = {
               "method": "app-store-connect",
               "teamID": os.environ.get("TEAM_ID", "$TEAM_ID"),
               "signingStyle": "manual",
-              "signingCertificate": "Apple Distribution",
+              "signingCertificate": os.environ.get("SIGNING_IDENTITY", "$SIGNING_IDENTITY"),
               "provisioningProfiles": {
                   "${{ env.BUNDLE_ID }}": "$PROFILE_NAME"
               },
@@ -113,7 +125,7 @@ jobs:
             -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM="$TEAM_ID" \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
+            CODE_SIGN_IDENTITY="$SIGNING_IDENTITY" \
             PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
             archive
 
