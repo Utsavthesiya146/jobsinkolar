@@ -70,15 +70,13 @@ This repository includes **two** automated GitHub-to-TestFlight setups:
 5. `ios/ci_scripts/ci_post_clone.sh` is already included, so Xcode Cloud automatically installs Flutter, runs `flutter pub get`, and uploads builds straight to TestFlight without `.p12` or `.mobileprovision` files.
 
 #### Method 2: GitHub Actions Auto-Upload (`.github/workflows/ios-testflight.yml`)
-Every push to `main` (or manual **Actions -> iOS TestFlight Release -> Run workflow**) automatically builds and uploads to TestFlight once these 6 GitHub Repository Secrets (**Settings -> Secrets and variables -> Actions**) are added:
-- `APPLE_DISTRIBUTION_CERT_P12` — Base64 of your Apple Distribution `.p12` certificate
-- `APPLE_DISTRIBUTION_CERT_PASSWORD` — Password for the `.p12` file
+Every push to `main` (or manual **Actions -> Build & Upload iOS to TestFlight -> Run workflow**) automatically builds and uploads to TestFlight once these 6 GitHub Repository Secrets (**Settings -> Secrets and variables -> Actions**) are added:
+- `APPLE_DIST_CERT_BASE64` — Base64 of your Apple Distribution `.p12` certificate (`dist_legacy.p12`)
+- `APPLE_DIST_CERT_PASSWORD` — Password for the `.p12` file
 - `APPLE_PROVISIONING_PROFILE_BASE64` — Base64 of your App Store `.mobileprovision` profile for `com.jobsinkolar.app`
 - `APP_STORE_CONNECT_API_KEY_ID` — Key ID from **App Store Connect -> Users and Access -> Integrations -> App Store Connect API**
-- `APP_STORE_CONNECT_ISSUER_ID` — Issuer ID from the same page
-- `APP_STORE_CONNECT_API_PRIVATE_KEY` — Full contents of the downloaded `AuthKey_XXXX.p8` file
-
-*(If those 6 secrets are not set yet, the workflow still builds and attaches `JobsInKolar-unsigned-IPA` as an artifact.)*
+- `APP_STORE_CONNECT_API_ISSUER_ID` — Issuer ID from the same page
+- `APP_STORE_CONNECT_API_KEY_BASE64` — Base64 (or PEM contents) of the downloaded `AuthKey_XXXX.p8` file
 
 ---
 
